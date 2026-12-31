@@ -1,1 +1,77 @@
-
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Love – 2026 Wrapped ❤️ Welcome 2027</title>
+<style>
+body{margin:0;min-height:100vh;background:#8e3b62;color:#fff;font-family:cursive;text-align:center;overflow-x:hidden}
+main{position:relative;padding:16px}
+canvas{max-width:92%;max-height:60vh;border-radius:16px;box-shadow:0 0 25px #ffb3d1;margin:6px}
+p{font-size:21px;white-space:pre-line}
+button{background:#e8366f;color:#fff;border:0;border-radius:30px;padding:12px 20px;margin:5px;font-size:17px}
+.h{position:fixed;bottom:-40px;pointer-events:none;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh)}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="t"></h1>
+<div id="pics"></div>
+<p id="m"></p>
+<button onclick="go(-1)">◀ Previous</button>
+<button onclick="go(1)">Next ▶</button>
+</main>
+<script>
+const P=[
+["My Love ❤️ Our 2026",["add photo.pdf","13.pdf","14.pdf"],"My Love – 2026 Wrapped ❤️ Welcome 2027"],
+["January",["January.pdf"],"Nave saal di shuruaat tere naal hon di soch hi bahut sohni lagdi hai ❤️"],
+["February",["february.pdf"],"Tu meri zindagi da oh khaas hissa hai jisnu main kade khona nahi chaundi."],
+["March",["March.pdf"],"Har din tere naal gall karke mere chehre te muskaan aa jandi hai."],
+["April",["april.pdf"],"Tere naal bitaaya har pal mere layi ik khoobsurat yaad hai."],
+["May",["may.pdf"],"Chahe din changa hove ya maada, main hamesha tere naal khadna chaundi haan."],
+["June",["june.pdf"],"Teri muskaan meri har udaasi nu khushi vich badal dindi hai."],
+["July",["july.pdf"],"Dooriyan bhawein hon, par mera dil hamesha tere kol rehnda hai."],
+["August",["august.pdf"],"Tu mere layi sirf ik insaan nahi, meri bahut sohni feeling hai."],
+["September",["september.pdf"],"Main chaundi haan ke saadi zindagi vich eddan hi pyaar te khushiyan baniyan rehan."],
+["October",["October.pdf"],"Tere naal har chhoti jehi gall vi mere layi khaas ban jandi hai."],
+["November",["November.pdf"],"Main har aun wale din vich tere naal nave supne dekhna chaundi haan."],
+["December",["December.pdf"],"Eh saal mukk reha hai, par tere naal saadiyan yaadan hamesha mere dil vich rehan giyan ❤️"],
+["❤️",[],"Main tenu kade vi chhad ke nahi javangi ❤️\n\nTu mere layi ajj vi khaas hai te aun wale har saal vich vi khaas rahega.\n\nBas ehi dua hai ke saadi zindagi vich pyaar, bharosa te khushiyan hamesha baniyan rehan.\n\nHappy New Year 2027 My Love ❤️\n\nSaal badalde rehnge, waqt badalda rahega, par tere layi mere dil vich pyaar hamesha eddan hi rahega. ❤️"]
+];
+const SIDE=["14.pdf","March.pdf","february.pdf","july.pdf","april.pdf","may.pdf"];
+let n=0;
+function show(){
+  const [title,files,text]=P[n];
+  t.textContent=title;
+  m.textContent=text;
+  pics.innerHTML="";
+  document.body.style.background=n==13?"#000":"#8e3b62";
+  files.forEach(f=>{
+    const c=document.createElement("canvas");
+    pics.append(c);
+    const i=new Image();
+    i.onload=()=>{
+      const r=SIDE.includes(f);
+      c.width=r?i.height:i.width;
+      c.height=r?i.width:i.height;
+      const x=c.getContext("2d");
+      if(r){x.translate(0,c.height);x.rotate(-Math.PI/2);}
+      x.drawImage(i,0,0);
+    };
+    i.onerror=()=>c.replaceWith("Photo nahi mili: "+f);
+    i.src=encodeURI(f);
+  });
+}
+function go(d){n=(n+d+P.length)%P.length;show();}
+for(let k=0;k<25;k++){
+  const h=document.createElement("span");
+  h.className="h";
+  h.textContent="♥";
+  h.style.cssText=`left:${Math.random()*95}%;color:${k%2?"#ffd1e3":"#ff9ec4"};font-size:${14+k%5*5}px;animation-duration:${7+k%6}s;animation-delay:-${k}s`;
+  document.body.append(h);
+}
+show();
+</script>
+</body>
+</html>
