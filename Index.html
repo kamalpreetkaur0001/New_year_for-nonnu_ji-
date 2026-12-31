@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>My Love – 2026 Wrapped ❤️ Welcome 2027</title>
 <meta name="claude:search" content="A romantic digital scrapbook of 2026 with monthly photo pages and Punjabi messages. Edit photos and captions, play soft music, and export pages or a PDF.">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
@@ -25,6 +24,7 @@ label{display:flex;gap:8px;align-items:center}input[type=range]{flex:1}
 main{position:relative;z-index:1}
 body.end{background:#000}
 #msg{color:#a3225a}
+summary{cursor:pointer;font-size:22px;margin:10px}button{background:linear-gradient(135deg,#ff6fa5,#d92662);box-shadow:0 3px 10px #0004}button:active{transform:scale(.95)}#dots button{box-shadow:none;background:#efc4d6}#dots button.on{background:#ffc83d}body:not(.end){background:linear-gradient(#a34a74,#6e2a50) fixed}
 </style></head><body>
 <canvas id="fx"></canvas>
 <section id="open"><div class="heart">♥</div><h1>My Love ❤️<br>Our Beautiful Memories</h1><button id="go">Open Our Memories ❤️</button></section>
@@ -33,6 +33,8 @@ body.end{background:#000}
 <div id="dots"></div>
 <canvas id="page" width="900" height="1350"></canvas>
 <div><button id="prev">Previous Month</button><button id="home">Home</button><button id="next">Next Month</button></div>
+<button id="show">▶ Slideshow</button>
+<details><summary>✏️ Edit photos &amp; messages</summary>
 <div class="box" id="edit">
 <select id="slot"></select>
 <label class="up">Upload / Change Photo<input id="file" type="file" accept="image/*" hidden></label><button id="del">Delete Photo</button><button id="rot">Rotate 90°</button>
@@ -43,7 +45,7 @@ body.end{background:#000}
 <label>Photo size<input type="range" id="s" min=".6" max="1.1" step=".02"></label>
 <input type="text" id="cap" placeholder="Photo caption" maxlength="60">
 <textarea id="text" rows="3" aria-label="Page message"></textarea>
-</div>
+</div></details>
 <div class="box">
 <button id="play">Play Music</button><button id="pause">Pause</button><button id="mute">Mute</button><br>
 <button id="jpg">Save page JPG</button><button id="png">Save page PNG</button><button id="pdf">Download PDF</button><button id="share">Share scrapbook</button>
@@ -63,8 +65,8 @@ const cache={},load=u=>cache[u]||=new Promise(ok=>{const i=new Image;i.onload=()
 const src=i=>S.ph[i].src??(IMG[DEF[i]]||'');
 function wrap(c,t,y,w,h){for(const para of t.split('\n')){let l='';for(const word of para.split(' ')){if(l&&c.measureText(l+' '+word).width>w){c.fillText(l,450,y);y+=h;l=word}else l=l?l+' '+word:word}c.fillText(l,450,y);y+=h}return y}
 async function polaroid(c,i,cx,cy,w,h,tilt){const o=S.ph[i],im=src(i)&&await load(src(i));c.save();c.translate(cx,cy);c.rotate(tilt);c.scale(o.s,o.s);
-c.save();c.beginPath();c.rect(-w/2,-h/2,w,h);c.clip();if(im){const turned=Math.abs(o.r%180)==90,iw=turned?im.height:im.width,ih=turned?im.width:im.height,k=(i>11?Math.min:Math.max)(w/iw,h/ih)*o.z;
-c.translate(o.x*Math.max(0,iw*k-w)/2,o.y*Math.max(0,ih*k-h)/2);c.rotate(o.r*Math.PI/180);c.drawImage(im,-im.width*k/2,-im.height*k/2,im.width*k,im.height*k)}
+c.save();c.beginPath();const m=o.z>1||o.x||o.y||o.r?0:60;c.rect(-w/2-m,-h/2-m,w+2*m,h+2*m);c.clip();if(im){const turned=Math.abs(o.r%180)==90,iw=turned?im.height:im.width,ih=turned?im.width:im.height,k=Math.min(w/iw,h/ih)*o.z;
+c.translate(o.x*Math.max(0,iw*k-w)/2,o.y*Math.max(0,ih*k-h)/2);c.rotate(o.r*Math.PI/180);const dw=im.width*k,dh=im.height*k;c.beginPath();c.roundRect(-dw/2,-dh/2,dw,dh,28);c.shadowColor='#ffb3d1';c.shadowBlur=45;c.fillStyle='#8e3b62';c.fill();c.shadowBlur=0;c.clip();c.drawImage(im,-dw/2,-dh/2,dw,dh)}
 else{c.fillStyle='#ffd1e3';c.font='36px Caveat';c.fillText('Add a photo ♥',0,0)}c.restore();
 c.fillStyle='#fff3f6';c.font='34px Caveat';c.fillText(o.cap,0,h/2+48,w);c.restore()}
 async function draw(n,cv){await document.fonts.load('40px Caveat');await document.fonts.load("80px 'Dancing Script'");const c=cv.getContext('2d'),end=n==13,h=(330+n*29)%360;c.textAlign='center';
@@ -73,7 +75,7 @@ if(!live){c.fillStyle=end?'#000':'#8e3b62';c.fillRect(0,0,900,1350);for(let k=0;
 const ink='#fff3f6';c.fillStyle=ink;
 if(end){c.font='300px serif';const g=c.createLinearGradient(250,0,650,350);['#ffd1e3','#ff9ec4'].forEach((q,k)=>g.addColorStop(k,q));c.fillStyle=g;c.shadowColor='#ff3d8b';c.shadowBlur=60;c.fillText('♥',450,330);c.shadowBlur=0;c.fillStyle='#fff';c.font='44px Caveat';let y=wrap(c,S.tx[13],450,780,54);c.fillStyle='#ffd87a';wrap(c,QUOTE,y+40,780,54);return}
 c.font="88px 'Dancing Script'";c.fillText(n?M[n-1].toUpperCase():'Our 2026',450,n?130:100,840);
-if(n){await polaroid(c,n-1,450,620,580,760,(n%2?-1:1)*.03)}else{await polaroid(c,14,450,525,450,632,0);await polaroid(c,12,230,1095,180,320,-.04);await polaroid(c,13,650,1095,340,191,.04)}
+if(n){await polaroid(c,n-1,450,610,840,880,0)}else{await polaroid(c,14,450,525,450,632,0);await polaroid(c,12,230,1095,180,320,-.04);await polaroid(c,13,650,1095,340,191,.04)}
 c.fillStyle=ink;c.font=`bold ${n?46:34}px Caveat`;wrap(c,S.tx[n],n?1155:150,840,n?54:36)}
 let busy=Promise.resolve();const render=()=>busy=busy.then(()=>draw(p,$('page'))).catch(()=>say('This page could not be drawn. Reload and try again.'));
 function save(){clearTimeout(timer);timer=setTimeout(()=>{if(!db)return say('Saving is unavailable in this browser.');try{const t=db.transaction('s','readwrite');t.objectStore('s').put(S,'state');t.oncomplete=()=>say('Saved ♥');t.onerror=t.onabort=()=>say('Could not save. Phone storage may be full.')}catch(e){say('Could not save.')}},400)}
@@ -93,13 +95,16 @@ async function give(blob,name){try{const d=window.claude&&await window.claude.us
 for(const [id,type] of [['jpg','image/jpeg'],['png','image/png']])$(id).onclick=async()=>{const c=document.createElement('canvas');c.width=900;c.height=1350;await draw(p,c);c.toBlob(b=>give(b,`${p==13?'final':p?M[p-1]:'cover'}.${id}`),type,.95)};
 async function makePDF(){say('Making your PDF…');const d=new jspdf.jsPDF({unit:'px',format:[900,1350],hotfixes:['px_scaling']}),c=document.createElement('canvas');c.width=900;c.height=1350;for(let n=0;n<14;n++){await draw(n,c);if(n)d.addPage([900,1350]);d.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,900,1350)}return d.output('blob')}
 let pdf;$('pdf').onclick=async()=>{try{give(await makePDF(),'My-Love-2026.pdf')}catch(e){say('PDF failed. Check your internet and try again.')}};
-$('share').onclick=async()=>{try{if(!pdf){pdf=await makePDF();return say('PDF ready. Tap Share again.')}const f=new File([pdf],'My-Love-2026.pdf',{type:'application/pdf'});pdf=null;if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else await give(f,f.name)}catch(e){say('Sharing is blocked here. Use Download PDF and send that file.')}};
+$('share').onclick=async()=>{try{if(!window.claude&&location.protocol=='https:'){if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);say('Link copied ♥')}return}if(!pdf){pdf=await makePDF();return say('PDF ready. Tap Share again.')}const f=new File([pdf],'My-Love-2026.pdf',{type:'application/pdf'});pdf=null;if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else await give(f,f.name)}catch(e){say('Sharing is blocked here. Use Download PDF and send that file.')}};
 $('text').addEventListener('input',()=>pdf=null);$('edit').addEventListener('input',()=>pdf=null);
 let ac,vol,loop,step=0,muted=false;
 function note(){const ch=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]][(step>>3)%4],o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=ch[[0,1,2,1][step%4]]*(step%8>3?2:1);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(g).connect(vol);o.start();o.stop(t+1.5);step++}
 $('play').onclick=()=>{if(!ac){ac=new AudioContext;vol=ac.createGain();vol.connect(ac.destination)}ac.resume();vol.gain.value=muted?0:1;clearInterval(loop);loop=setInterval(note,420)};
 $('pause').onclick=()=>{clearInterval(loop);ac?.suspend()};
 $('mute').onclick=()=>{muted=!muted;if(vol)vol.gain.value=muted?0:1;$('mute').textContent=muted?'Unmute':'Mute'};
+let auto;const stop=()=>{clearInterval(auto);auto=0;$('show').textContent='▶ Slideshow'};
+$('show').onclick=()=>{if(auto)return stop();$('show').textContent='⏸ Stop';if(!loop||ac?.state!='running')$('play').click();auto=setInterval(()=>{show(p+1);if(p==13)stop()},4500)};
+for(const id of ['prev','home','next','dots','edit'])$(id).addEventListener('pointerdown',stop);
 const F=$('fx'),g=F.getContext('2d'),P=[...Array(45)].map((_,i)=>({x:Math.random(),y:Math.random(),v:.0005+Math.random()*.0012,i}));
 (function fly(){F.width=innerWidth;F.height=innerHeight;const intro=!$('open').classList.contains('go');for(const q of P){q.y=(q.y-q.v+1)%1;g.fillStyle=q.i%2?'#ffd1e3':'#ff9ec4';g.font=`${10+q.i%6*4}px serif`;g.fillText('♥',q.x*F.width,q.y*F.height)}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(fly)})();
 try{const r=indexedDB.open('mylove2026',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>{db=r.result;const q=db.transaction('s').objectStore('s').get('state');q.onsuccess=()=>{if(q.result)S=q.result;show(p)}};r.onerror=()=>say('Saving is unavailable in this browser.')}catch(e){say('Saving is unavailable in this browser.')}
