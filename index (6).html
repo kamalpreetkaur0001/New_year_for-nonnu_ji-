@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160710">
+<meta name="description" content="My Love – Our Beautiful Memories 2026. A romantic scrapbook welcoming 2027 ❤️">
+<title>My Love – 2026 Wrapped ❤️ Welcome 2027</title>
+<!--BUILD:STYLE-->
+</head>
+<body>
+
+<!-- ═══════════════ OPENING SCREEN ═══════════════ -->
+<div id="coverScreen">
+  <canvas id="coverCanvas" aria-hidden="true"></canvas>
+  <div class="cover-inner">
+    <div class="hero-wrap" aria-hidden="true">
+      <div class="hero-heart hh-echo1"><svg viewBox="0 0 32 29.6"><path d="M23.6,0c-3.4,0-6.3,2.1-7.6,5.1C14.7,2.1,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.5-9.3,16-11.8,16-21.2C32,3.8,28.2,0,23.6,0z"/></svg></div>
+      <div class="hero-heart hh-echo2"><svg viewBox="0 0 32 29.6"><path d="M23.6,0c-3.4,0-6.3,2.1-7.6,5.1C14.7,2.1,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.5-9.3,16-11.8,16-21.2C32,3.8,28.2,0,23.6,0z"/></svg></div>
+      <div class="hero-heart hh-main">
+        <svg viewBox="0 0 32 29.6">
+          <defs>
+            <radialGradient id="hg1" cx="35%" cy="22%" r="95%">
+              <stop offset="0%" stop-color="#ffd9e4"/>
+              <stop offset="42%" stop-color="#ff5f8f"/>
+              <stop offset="100%" stop-color="#c81e67"/>
+            </radialGradient>
+          </defs>
+          <path fill="url(#hg1)" d="M23.6,0c-3.4,0-6.3,2.1-7.6,5.1C14.7,2.1,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.5-9.3,16-11.8,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+        </svg>
+      </div>
+      <div class="orbit-ring" aria-hidden="true">
+        <span class="orbit o1">✨</span><span class="orbit o2">💫</span><span class="orbit o3">🌟</span><span class="orbit o4">✨</span>
+      </div>
+    </div>
+    <h1 class="cover-title">My Love <span class="beat">❤️</span></h1>
+    <p class="cover-sub">Our Beautiful Memories</p>
+    <p class="cover-year">✦&nbsp; 2026 → 2027 &nbsp;✦</p>
+    <button id="openBtn" type="button">Open Our Memories ❤️</button>
+    <p class="cover-hint">a little gift, made with love 💌</p>
+  </div>
+</div>
+
+<!-- ═══════════════ MAIN APP ═══════════════ -->
+<div id="app" hidden>
+  <header id="topbar">
+    <div class="tb-left">
+      <span class="tb-logo">❤️</span>
+      <span class="tb-title">My Love · 2026</span>
+    </div>
+    <div class="tb-right">
+      <span id="saveChip" class="save-chip" aria-live="polite">✓ saved</span>
+      <button class="ibtn" id="homeBtn" type="button" aria-label="Go to cover page" title="Cover">🏠</button>
+      <button class="ibtn" id="musicBtn" type="button" aria-label="Music" title="Music">🎵</button>
+      <button class="ibtn" id="moreBtn" type="button" aria-label="More options" title="More">⋯</button>
+    </div>
+  </header>
+
+  <div id="storageBanner" class="storage-banner" hidden></div>
+
+  <main id="book">
+    <div id="pageHost"></div>
+  </main>
+
+  <footer id="bottombar">
+    <div class="nav-row">
+      <button id="prevBtn" class="navBtn" type="button">❮ <span id="prevLabel">Prev</span></button>
+      <div id="pageLabel" class="page-label">Cover</div>
+      <button id="nextBtn" class="navBtn" type="button"><span id="nextLabel">Next</span> ❯</button>
+    </div>
+    <div id="timeline" class="timeline" role="tablist" aria-label="Scrapbook pages"></div>
+  </footer>
+</div>
+
+<!-- ═══════════════ MUSIC POPOVER ═══════════════ -->
+<div id="musicPop" class="pop" hidden>
+  <div class="pop-card" role="dialog" aria-label="Music player">
+    <p class="pop-title">🎵 Our Love Theme</p>
+    <div class="music-row">
+      <button id="musicPlay" class="mbtn" type="button" aria-label="Play or pause music">▶</button>
+      <input id="musicVol" type="range" min="0" max="100" value="65" aria-label="Music volume">
+      <button id="musicMute" class="mbtn" type="button" aria-label="Mute music">🔊</button>
+    </div>
+    <p class="pop-note">a soft melody, composed with love ♪</p>
+  </div>
+</div>
+
+<!-- ═══════════════ MORE SHEET ═══════════════ -->
+<div id="moreSheet" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-label="More options">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <p class="sheet-title">More ❤️</p>
+    <button class="sheet-item" type="button" data-action="pdf">📄 <span>Download full scrapbook (PDF)</span></button>
+    <button class="sheet-item" type="button" data-action="png">🖼️ <span>Save this page as PNG</span></button>
+    <button class="sheet-item" type="button" data-action="jpg">🏞️ <span>Save this page as JPG</span></button>
+    <button class="sheet-item" type="button" data-action="share">🔗 <span>Share &amp; backup</span></button>
+    <button class="sheet-item" type="button" data-action="help">❓ <span>Help &amp; how to use</span></button>
+    <button class="sheet-item close-item" type="button" data-action="closemore">✖ <span>Close</span></button>
+  </div>
+</div>
+
+<!-- ═══════════════ PHOTO EDITOR ═══════════════ -->
+<div id="editorModal" class="modal" hidden>
+  <div class="modal-card editor-card" role="dialog" aria-label="Photo editor">
+    <header class="ed-head">
+      <span>✏️ Edit Photo</span>
+      <button id="edClose" class="ibtn" type="button" aria-label="Close editor">✖</button>
+    </header>
+    <p class="ed-name" id="edName">January</p>
+    <div class="ed-stage">
+      <div class="ed-frame" id="edFrame">
+        <img id="edImg" alt="Photo being edited">
+        <div class="ed-hint" id="edHint">drag the photo to move it 💛</div>
+      </div>
+    </div>
+    <div class="ed-controls">
+      <div class="ed-row">
+        <button id="edRotL" class="ebtn" type="button">⟲ 90°</button>
+        <button id="edRotR" class="ebtn" type="button">⟳ 90°</button>
+        <button id="edReset" class="ebtn" type="button">↺ reset</button>
+      </div>
+      <label class="ed-lab" for="edZoom">Zoom <span id="edZoomVal">1.0×</span></label>
+      <input id="edZoom" type="range" min="100" max="320" value="100">
+      <label class="ed-lab" for="edTilt">Tilt <span id="edTiltVal">0°</span></label>
+      <input id="edTilt" type="range" min="-25" max="25" value="0">
+      <p class="ed-note">your photo is never retouched — only rotated, zoomed &amp; framed 💛</p>
+    </div>
+    <footer class="ed-foot">
+      <button id="edReplace" class="btn ghost" type="button">🔁 Replace</button>
+      <button id="edDelete" class="btn ghost danger" type="button">🗑 Delete</button>
+      <button id="edDone" class="btn primary" type="button">Done ✓</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ═══════════════ SHARE MODAL ═══════════════ -->
+<div id="shareModal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-label="Share and backup">
+    <header class="ed-head">
+      <span>🔗 Share &amp; Backup</span>
+      <button class="ibtn" type="button" data-action="closeshare" aria-label="Close">✖</button>
+    </header>
+    <div class="share-body">
+      <button id="shareApps" class="btn primary big" type="button">💌 Share scrapbook file</button>
+      <p class="share-note" id="shareSizeNote"></p>
+      <button id="shareLink" class="btn ghost big" type="button">🔗 Copy page link</button>
+      <button id="shareBackup" class="btn ghost big" type="button">💾 Download backup (.html)</button>
+      <p class="share-tip">The shared file opens on any phone — it carries all your photos &amp; messages safely inside it ❤️</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CONFIRM DIALOG ═══════════════ -->
+<div id="confirmModal" class="modal" hidden>
+  <div class="modal-card small" role="alertdialog" aria-label="Confirm">
+    <p id="confirmText" class="confirm-text"></p>
+    <div class="confirm-row">
+      <button id="confirmNo" class="btn ghost" type="button">Cancel</button>
+      <button id="confirmYes" class="btn primary" type="button">Yes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ HELP MODAL ═══════════════ -->
+<div id="helpModal" class="modal" hidden>
+  <div class="modal-card help-card" role="dialog" aria-label="Help">
+    <header class="ed-head">
+      <span>❓ Help &amp; How to Use</span>
+      <button class="ibtn" type="button" data-action="closehelp" aria-label="Close">✖</button>
+    </header>
+    <div class="help-body">
+      <section>
+        <h3>📷 Add your photos</h3>
+        <p>Open any month → tap the dashed photo card → choose a photo from your gallery. Each month has its own photo (like <em>january.jpg</em>, <em>february.jpg</em> … <em>december.jpg</em>) and the last page has three “best moments” photos — 15 in total.</p>
+      </section>
+      <section>
+        <h3>✏️ Change or edit photos</h3>
+        <p>Below every photo you’ll find <b>Edit</b> (rotate, zoom, tilt, drag to reposition), <b>Replace</b> and <b>Delete</b>. Your original photo is never altered or beautified — only framed.</p>
+      </section>
+      <section>
+        <h3>✍️ Write your own words</h3>
+        <p>Tap the little ✏️ next to any message to rewrite it, and tap ↺ to bring back the original. Captions under photos and the names on the cover are editable too.</p>
+      </section>
+      <section>
+        <h3>💾 Saving</h3>
+        <p>Everything saves automatically (watch for “✓ saved”). Your photos live in this browser’s storage on this phone.</p>
+        <p id="storageStatus"></p>
+      </section>
+      <section>
+        <h3>📱 Opening on Android</h3>
+        <p>The website works as a single file: keep <code>My-Love-2026-Wrapped.html</code> on your phone and open it with <b>Chrome</b>. For the best experience (permanent saving + a personal link you can open anytime), host it free — see “Keep my memories forever” below.</p>
+      </section>
+      <section>
+        <h3>🔗 Share &amp; keep my memories forever</h3>
+        <p><b>⋯ → Share &amp; backup</b> makes one file with all photos &amp; messages inside — send it on WhatsApp, or keep it as a backup. To get your own permanent link: go to <b>netlify.com/drop</b> (free, no account needed on desktop) and drag this HTML file in — you’ll get a link like <code>https://your-name.netlify.app</code>. Open that link on your phone and all your photos keep saving automatically.</p>
+      </section>
+      <section>
+        <h3>📄 PDF &amp; images</h3>
+        <p><b>⋯ → Download full scrapbook (PDF)</b> saves all 14 pages as a high-quality PDF. <b>Save this page as PNG/JPG</b> saves just the page you’re viewing.</p>
+      </section>
+      <section>
+        <h3>🎵 Music</h3>
+        <p>Tap the 🎵 button for a gentle theme — play, pause, volume and mute. It never starts by itself.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="exportStage" aria-hidden="true"></div>
+<input type="file" id="fileInput" accept="image/*" hidden>
+
+<!--BUILD:SCRIPTS-->
+</body>
+</html>
